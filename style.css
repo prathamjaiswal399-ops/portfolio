@@ -5,10 +5,10 @@
 }
 
 html, body {
-    min-height: 100vh;
+    min-height: 200vh;
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to bottom, hsl(21, 65%, 84%), hsl(22, 39%, 90%));
+    background: linear-gradient(to bottom, hsl(21, 65%, 84%), hsl(20, 15%, 92%));
     background-attachment: fixed;
     overscroll-behavior-y: none;
 }
@@ -20,6 +20,27 @@ html, body {
     align-items: center;
     gap: 20px;
     padding-top: 3vh;
+}
+
+#nav_bar.sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px 0;
+    z-index: 1000;
+    animation: slideDown 0.35s ease forwards;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 #top_row {
@@ -88,18 +109,18 @@ html, body {
     transform: scale(0.95);
 }
 
-#link_logo {
+.link_logo {
     width: 40px;
     height: 40px;
 }
 
-#link_logo a {
+.link_logo a {
     display: block;
     width: 100%;
     height: 100%;
 }
 
-#link_logo img {
+.link_logo img {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -107,11 +128,11 @@ html, body {
     transition: transform 0.25s ease;
 }
 
-#link_logo a:hover img {
+.link_logo a:hover img {
     transform: scale(1.2);
 }
 
-#link_logo a:active img {
+.link_logo a:active img {
     transform: scale(0.9);
 }
 
@@ -122,25 +143,26 @@ html, body {
 }
 
 #hero_section {
-    max-width: 1200px;
+    position: relative;
+    width: 100%;
+    max-width: 1320px;
     height: calc(97vh - 44px);
     margin: 0 auto;
     padding: 0 4vw;
     display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: clamp(24px, 4.5vw, 64px);
+    justify-content: space-between;
+    align-items: flex-start;
     overflow: hidden;
 }
 
 #name_box {
-    flex: 1;
-    max-width: 520px;
-    align-self: flex-start;
+    max-width: 350px;
     margin-top: 9vh;
+    text-align: justify;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
+    z-index: 1;
 }
 
 #intro_txt_1 {
@@ -176,14 +198,17 @@ html, body {
 #intro_bio {
     margin-top: 14px;
     font-size: 1.02rem;
-    line-height: 1.65;
+    line-height: 1.45;
     color: #4A4A4A;
     font-weight: 500;
     max-width: 470px;
 }
 
 #photo_box {
-    position: relative;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
     justify-content: center;
     align-items: flex-end;
@@ -208,15 +233,16 @@ html, body {
     gap: 6px;
     padding: 6px;
     border-radius: 50px;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border: 2px solid rgb(197, 197, 197);
-    box-shadow: 0 12px 28px rgba(23, 23, 23, 0.25);
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 12px 28px rgba(23, 23, 23, 0.18);
     z-index: 2;
 }
 
 #hero_btns a {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -228,14 +254,33 @@ html, body {
     text-decoration: none;
     white-space: nowrap;
     transform-origin: center;
-    transform: 0;
     transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
+#hero_btns a::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 6px;
+    height: 1.5px;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+#hero_btns a:hover::after {
+    transform: scaleX(0.85);
+}
 
 .btn_resume {
     background-color: #FD853A;
     color: #FFFFFF;
+}
+
+.btn_resume::after {
+    background-color: #FFFFFF;
 }
 
 .btn_resume .arrow {
@@ -245,7 +290,7 @@ html, body {
 
 .btn_resume:hover {
     background-color: #E87025;
-    box-shadow: 0 6px 18px rgba(255, 179, 131, 0.45);
+    box-shadow: 0 6px 18px rgba(253, 133, 58, 0.45);
 }
 
 .btn_resume:hover .arrow {
@@ -254,11 +299,125 @@ html, body {
 
 .btn_hire {
     background-color: transparent;
-    color: #FFFFFF;
+    color: white;
 }
 
-
+.btn_hire::after {
+    background-color: white;
+}
 
 #hero_btns a:active {
     transform: scale(0.95);
+}
+
+#right_box {
+    max-width: 280px;
+    margin-top: 22vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 28px;
+    z-index: 1;
+}
+
+.status_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    background-color: rgba(23, 23, 23, 0.08);
+    border: 1px solid rgba(23, 23, 23, 0.14);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #171717;
+    white-space: nowrap;
+}
+
+.status_dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #22C55E;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    animation: pulse_dot 2s infinite;
+}
+
+@keyframes pulse_dot {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+#stars {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+}
+
+.star_icons {
+    color: #FD853A;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+#stars_years {
+    color: #171717;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 2.75rem;
+    line-height: 1.1;
+}
+
+#stars_exp {
+    color: #3A3A3A;
+    font-size: 1rem;
+    font-family: 'Urbanist', sans-serif;
+    padding-right: 4px;
+}
+
+.tech_stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.tech_label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #D95D14;
+}
+
+.tech_pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.tech_pills span {
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #171717;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(23, 23, 23, 0.12);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    cursor: default;
+}
+
+.tech_pills span:hover {
+    background-color: #171717;
+    color: #FFFFFF;
+    border-color: #171717;
+    transform: translateY(-2px);
 }

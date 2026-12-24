@@ -6,3 +6,12 @@ const navLinks = document.querySelectorAll('#top_row ul li a');
                 link.classList.add('active');
             });
         });
+const navBar = document.getElementById('nav_bar');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+        navBar.classList.add('sticky');
+    } else {
+        navBar.classList.remove('sticky');
+    }
+});
