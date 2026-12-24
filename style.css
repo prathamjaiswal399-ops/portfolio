@@ -11,37 +11,83 @@ html, body {
     background: linear-gradient(to bottom, hsl(21, 65%, 84%), hsl(20, 15%, 92%));
     background-attachment: fixed;
     overscroll-behavior-y: none;
+    padding-top: 5vh;
 }
 
 #nav_bar {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
+    height: 76px;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 20px;
-    padding-top: 3vh;
-}
-
-#nav_bar.sticky {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 14px 0;
     z-index: 1000;
-    animation: slideDown 0.35s ease forwards;
 }
 
-@keyframes slideDown {
+#nav_bar.fade_in {
+    position: fixed;
+    animation: fadeInFromTop 0.75s ease forwards;
+}
+
+#top_btn {
+    position: fixed;
+    bottom: 60px;
+    right: 60px;
+    width: 46px;
+    height: 46px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: opacity 0.75s ease, transform 0.75s ease, visibility 0.75s ease;
+}
+
+#top_btn.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#top_btn a {
+    display: block;
+    width: 120%;
+    height: 120%;
+    border-radius: 0%;
+}
+
+#top_btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+#top_btn a:hover img {
+    filter: invert(1);
+    transform: scale(1.15);
+}
+
+#top_btn a:active img {
+    transform: scale(0.92);
+}
+
+@keyframes fadeInFromTop {
     from {
-        transform: translateY(-100%);
         opacity: 0;
+        transform: translateY(-25px);
     }
     to {
-        transform: translateY(0);
         opacity: 1;
+        transform: translateY(0);
     }
 }
+
 
 #top_row {
     width: fit-content;
@@ -420,4 +466,53 @@ html, body {
     color: #FFFFFF;
     border-color: #171717;
     transform: translateY(-2px);
+}
+
+#marquee {
+    width: 100%;
+    max-height: 50px;
+    background-color: #171717;
+    padding: 7px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.marquee_track {
+    display: flex;
+    width: max-content;
+    animation: scrollMarquee 22s linear infinite;
+}
+
+#marquee:hover .marquee_track {
+    animation-play-state: paused;
+}
+
+.marquee_content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    min-width: 100vw;
+    padding-right: 10px;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #FFFFFF;
+    white-space: nowrap;
+}
+
+.marquee_content .dot {
+    color: #FD853A;
+    font-size: 4rem;
+    margin-top: -6px;
+}
+
+@keyframes scrollMarquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
 }
