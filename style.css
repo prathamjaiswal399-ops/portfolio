@@ -196,7 +196,7 @@ body {
     width: 100%;
     max-width: 1320px;
     height: calc(97vh - 44px);
-    margin: 0 auto;
+    margin-top: 34px;
     padding: 0 4vw;
     display: flex;
     justify-content: space-between;
