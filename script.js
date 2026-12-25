@@ -27,15 +27,14 @@ topBtn.addEventListener('click', (e) => {
     });
 });
 
-const revealElements = document.querySelectorAll('.reveal');
+const revealElements = document.querySelectorAll('.reveal, .reveal_right');
 
-const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry, index) => {
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
         if (entry.isIntersecting) {
-            setTimeout(() => {
-                entry.target.classList.add('visible');
-            }, index * 100);
-            observer.unobserve(entry.target);
+            entry.target.classList.add('visible');
+        } else {
+            entry.target.classList.remove('visible');
         }
     });
 }, {
