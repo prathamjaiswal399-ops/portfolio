@@ -2,6 +2,7 @@ const navLinks = document.querySelectorAll('#top_row ul li a');
 const navBar = document.getElementById('nav_bar');
 const topBtn = document.getElementById('top_btn');
 
+// Active Nav Link Highlight on Click
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
         navLinks.forEach(item => item.classList.remove('active'));
@@ -9,6 +10,7 @@ navLinks.forEach(link => {
     });
 });
 
+// Sticky Navbar Fade-In & Scroll-to-Top Button Visibility
 window.addEventListener('scroll', () => {
     if (window.scrollY > 120) {
         navBar.classList.add('fade_in');
@@ -19,21 +21,25 @@ window.addEventListener('scroll', () => {
     }
 });
 
-topBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+// Smooth Scroll to Top
+if (topBtn) {
+    topBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     });
-});
+}
 
+// Scroll Reveal Animations (Entry + Smooth Exit without Vibration)
 const revealElements = document.querySelectorAll('.reveal, .reveal_right');
 
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-        } else {
+        } else if (entry.boundingClientRect.top > 0) {
             entry.target.classList.remove('visible');
         }
     });
@@ -42,3 +48,24 @@ const revealObserver = new IntersectionObserver((entries) => {
 });
 
 revealElements.forEach(el => revealObserver.observe(el));
+
+// About Page Sidebar ScrollSpy
+const aboutBlocks = document.querySelectorAll('.about_block');
+const sideLinks = document.querySelectorAll('.side_link');
+
+if (aboutBlocks.length > 0 && sideLinks.length > 0) {
+    const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                const currentId = entry.target.getAttribute('id');
+                sideLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+                });
+            }
+        });
+    }, {
+        rootMargin: '-30% 0px -55% 0px'
+    });
+
+    aboutBlocks.forEach((section) => spyObserver.observe(section));
+}
