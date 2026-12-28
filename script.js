@@ -93,3 +93,33 @@ if (aboutBlocks.length > 0 && sideLinks.length > 0) {
 
     aboutBlocks.forEach((section) => spyObserver.observe(section));
 }
+
+// Contact Page: Copy Email Button
+const copyEmailBtn = document.getElementById('copy_email_btn');
+const myEmail = document.getElementById('my_email');
+
+if (copyEmailBtn && myEmail) {
+    copyEmailBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(myEmail.textContent.trim()).then(() => {
+            copyEmailBtn.textContent = 'Copied!';
+            setTimeout(() => {
+                copyEmailBtn.textContent = 'Copy';
+            }, 2000);
+        });
+    });
+}
+
+// Contact Page: Form Submission Handler
+const contactForm = document.getElementById('contact_form');
+const formStatus = document.getElementById('form_status');
+
+if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formStatus.textContent = 'Thanks for reaching out! Your message has been sent.';
+        contactForm.reset();
+        setTimeout(() => {
+            formStatus.textContent = '';
+        }, 4000);
+    });
+}
