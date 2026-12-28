@@ -44,10 +44,34 @@ const revealObserver = new IntersectionObserver((entries) => {
         }
     });
 }, {
-    threshold: 0.15
+    threshold: 0.12
 });
 
 revealElements.forEach(el => revealObserver.observe(el));
+
+// Proficiency Progress Bars Scroll Animation
+const profSection = document.getElementById('proficiency');
+const profBars = document.querySelectorAll('.prof_fill');
+
+if (profSection && profBars.length > 0) {
+    const profObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                profBars.forEach((bar) => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            } else if (entry.boundingClientRect.top > 0) {
+                profBars.forEach((bar) => {
+                    bar.style.width = '0%';
+                });
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
+
+    profObserver.observe(profSection);
+}
 
 // About Page Sidebar ScrollSpy
 const aboutBlocks = document.querySelectorAll('.about_block');

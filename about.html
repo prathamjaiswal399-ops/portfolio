@@ -19,20 +19,22 @@
                 <li><a href="#contact"><span>Contact</span></a></li>
             </ul>
         </nav>
-        <div class="link_logo">
-            <a href="https://www.linkedin.com/in/pratham-jaiswal-3905b136a/" target="_blank" rel="noopener noreferrer">
-                <img src="media/linkedin_logo.png" alt="LinkedIn Logo">
-            </a>
-        </div>
-        <div class="link_logo">
-            <a href="https://github.com/prathamjaiswal399-ops" target="_blank" rel="noopener noreferrer">
-                <img src="media/github_logo.png" alt="GitHub Logo">
-            </a>
-        </div>
-        <div class="link_logo">
-            <a href="mailto:prathamjaiswal399@gmail.com" target="_blank" rel="noopener noreferrer">
-                <img src="media/gmail_logo.png" alt="Gmail Logo">
-            </a>
+        <div class="nav_socials">
+            <div class="link_logo">
+                <a href="https://www.linkedin.com/in/pratham-jaiswal-3905b136a/" target="_blank" rel="noopener noreferrer">
+                    <img src="media/linkedin_logo.png" alt="LinkedIn Logo">
+                </a>
+            </div>
+            <div class="link_logo">
+                <a href="https://github.com/prathamjaiswal399-ops" target="_blank" rel="noopener noreferrer">
+                    <img src="media/github_logo.png" alt="GitHub Logo">
+                </a>
+            </div>
+            <div class="link_logo">
+                <a href="mailto:prathamjaiswal399@gmail.com" target="_blank" rel="noopener noreferrer">
+                    <img src="media/gmail_logo.png" alt="Gmail Logo">
+                </a>
+            </div>
         </div>
     </div>
 
@@ -43,6 +45,7 @@
     </div>
 
     <main id="about_wrapper">
+        <!-- LEFT STICKY SIDEBAR -->
         <aside id="about_sidebar">
             <div class="sidebar_photo_wrap">
                 <img src="media/profile.png" alt="Pratham Jaiswal">
@@ -58,7 +61,7 @@
             </div>
 
             <nav class="sidebar_nav" aria-label="About sections">
-                <a href="#story" class="side_link active"><span>01</span> Story</a>
+                <a href="#story" class="side_link active"><span>01.</span> Story</a>
                 <a href="#what_i_do" class="side_link"><span>02.</span> What I Do</a>
                 <a href="#proficiency" class="side_link"><span>03.</span> Proficiency</a>
                 <a href="#education" class="side_link"><span>04.</span> Education</a>
@@ -86,29 +89,33 @@
                     Crafting clean digital experiences with code, curiosity, and strong fundamentals.
                 </p>
                 <p class="about_para">
-                    I am a Full Stack Developer and BCA (Hons.) student at Babasaheb Bhimrao Ambedkar University (BBAU), Lucknow. Passionate to k
+                    I am a Full Stack Developer and BCA (Hons.) student at Babasaheb Bhimrao Ambedkar University (BBAU), Lucknow. Having a keen interest in the programming world, I focus on building interactive and scalable tech projects.
                 </p>
                 <p class="about_para">
-                    Driven by first-principles 
+                    While my primary strength lies in building robust web applications, I am deeply passionate about understanding the underlying mechanics. Rather than simply memorizing algorithmic processes, I focus on mastering the core principles of DSA.
                 </p>
 
                 <div class="about_highlights">
-                    <div class="highlight_pill">
-                        <strong>1+ Years</strong>
-                        <span>Practical Experience</span>
+                    <div class="highlight_card focus_card">
+                        <div class="card_kicker">
+                            <span class="status_dot"></span>
+                            <span>CURRENT FOCUS</span>
+                        </div>
+                        <h3>Java, DSA &amp; Open Source</h3>
+                        <p>Deep diving into algorithmic problem solving, scalable UI architecture, and contributing to open-source developer tools.</p>
                     </div>
-                    <div class="highlight_pill">
-                        <strong>BCA (Hons.)</strong>
-                        <span>BBAU Central Univ.</span>
-                    </div>
-                    <div class="highlight_pill">
-                        <strong>Full Stack</strong>
-                        <span>Web &amp; DSA Focus</span>
+
+                    <div class="highlight_card milestone_card">
+                        <div class="card_kicker">
+                            <span>&#9889; MILESTONES</span>
+                        </div>
+                        <h3>1+ Years Exp &bull; BCA (Hons.)</h3>
+                        <p>Pursuing computer science at BBAU Central University while building real-world web applications and interactive projects.</p>
                     </div>
                 </div>
             </section>
 
-            <!-- 02. WHAT I DO (Numbered Strips) -->
+            <!-- 02. WHAT I DO -->
             <section id="what_i_do" class="about_block reveal">
                 <p class="block_kicker">02 / WHAT I DO</p>
                 <h2 class="block_title">Areas of Specialization</h2>
@@ -163,9 +170,62 @@
                 </div>
             </section>
 
-            <!-- 03. PROFICIENCY (Dark Code-Editor Style Card) -->
+            <!-- 03. PROFICIENCY (Animated Progress Bars) -->
             <section id="proficiency" class="about_block reveal">
-                
+                <p class="block_kicker">03 / PROFICIENCY</p>
+                <h2 class="block_title">Skill Expertise &amp; Progress</h2>
+
+                <div class="proficiency_card">
+                    <div class="prof_item">
+                        <div class="prof_header">
+                            <span class="prof_name">Frontend &amp; UI (HTML, CSS, Responsive)</span>
+                            <span class="prof_percent">90%</span>
+                        </div>
+                        <div class="prof_track">
+                            <div class="prof_fill" data-width="90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="prof_item">
+                        <div class="prof_header">
+                            <span class="prof_name">JavaScript &amp; React</span>
+                            <span class="prof_percent">80%</span>
+                        </div>
+                        <div class="prof_track">
+                            <div class="prof_fill" data-width="80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="prof_item">
+                        <div class="prof_header">
+                            <span class="prof_name">Java &amp; DSA</span>
+                            <span class="prof_percent">75%</span>
+                        </div>
+                        <div class="prof_track">
+                            <div class="prof_fill" data-width="75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="prof_item">
+                        <div class="prof_header">
+                            <span class="prof_name">Python &amp; C / C++</span>
+                            <span class="prof_percent">80%</span>
+                        </div>
+                        <div class="prof_track">
+                            <div class="prof_fill" data-width="80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="prof_item">
+                        <div class="prof_header">
+                            <span class="prof_name">Git &amp; GitHub Workflow</span>
+                            <span class="prof_percent">85%</span>
+                        </div>
+                        <div class="prof_track">
+                            <div class="prof_fill" data-width="85%"></div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <!-- 04. EDUCATION -->
@@ -202,7 +262,7 @@
 
     <footer id="footer">
         <div class="footer_container">
-            <p class="footer_copy">&copy; Made by &#10084; Pratham &bull; All Rights Reserved</p>
+            <p class="footer_copy">&copy; Made with &#10084; by Pratham &bull; All Rights Reserved</p>
             <ul class="footer_links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="#">About</a></li>
