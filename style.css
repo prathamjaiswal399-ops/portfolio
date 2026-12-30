@@ -1116,7 +1116,7 @@ body {
     text-shadow:
         2px 2px 0px hsl(21, 65%, 84%),
         4px 3px 0px #FD853A;
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
 .block_title {
@@ -1517,7 +1517,7 @@ body {
 
 .contact_sub {
     font-size: 1.02rem;
-    line-height: 1.6;
+    line-height: 1.5;
     color: #4A4A4A;
     font-weight: 500;
 }
@@ -1775,7 +1775,7 @@ body {
 #projects_page_wrapper {
     width: 100%;
     max-width: 1440px;
-    margin: 36px auto 90px;
+    margin: 25px auto 90px;
     padding: 0 3.5vw;
 }
 
