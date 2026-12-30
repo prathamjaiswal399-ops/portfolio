@@ -1,0 +1,164 @@
+{
+    "html": {
+        "name": "HTML",
+        "type": "Web Technology",
+        "level": "CORE",
+        "desc": "Semantic page structure, forms, and accessible markup for responsive multi-page websites.",
+        "used": ["Portfolio", "WanderEase Tourism"],
+        "link": "projects.html",
+        "linkText": "View Projects"
+    },
+    "css": {
+        "name": "CSS",
+        "type": "Web Technology",
+        "level": "CORE",
+        "desc": "Flexbox, Grid, custom themes, glassmorphism, and smooth hover or scroll transitions.",
+        "used": ["Portfolio", "WanderEase Tourism"],
+        "link": "projects.html",
+        "linkText": "View Projects"
+    },
+    "javascript": {
+        "name": "JavaScript",
+        "type": "Web Technology",
+        "level": "CORE",
+        "desc": "DOM handling, fetch API, scroll observers, and interactive UI logic in vanilla JS.",
+        "used": ["Portfolio", "WanderEase Tourism"],
+        "link": "projects.html",
+        "linkText": "View Projects"
+    },
+    "json": {
+        "name": "JSON",
+        "type": "Data Format",
+        "level": "CORE",
+        "desc": "Organizing structured datasets cleanly so frontend pages can render data dynamically.",
+        "used": ["WanderEase Tourism", "Portfolio"],
+        "link": "projects.html",
+        "linkText": "View Projects"
+    },
+    "mysql": {
+        "name": "MySQL",
+        "type": "Database",
+        "level": "WORKING",
+        "desc": "Relational tables, CRUD queries, filtering, and basic join concepts.",
+        "used": ["Coursework", "Database Labs"],
+        "link": "",
+        "linkText": ""
+    },
+    "python": {
+        "name": "Python",
+        "type": "Programming Language",
+        "level": "CORE",
+        "desc": "Clean scripting, logic building, and MicroPython basics for IoT setups.",
+        "used": ["SERVONIX IoT", "Scripting Practice"],
+        "link": "https://github.com/prathamjaiswal399-ops/robo_inovators/tree/main",
+        "linkText": "View SERVONIX Repo"
+    },
+    "java": {
+        "name": "Java",
+        "type": "Programming Language",
+        "level": "CORE",
+        "desc": "Object-oriented programming, core logic building, and Data Structures & Algorithms.",
+        "used": ["DSA Practice", "Coursework"],
+        "link": "",
+        "linkText": ""
+    },
+    "cpp": {
+        "name": "C++",
+        "type": "Programming Language",
+        "level": "CORE",
+        "desc": "OOP fundamentals, problem solving, and microcontroller sketches for hardware builds.",
+        "used": ["SERVONIX IoT", "Coursework"],
+        "link": "https://github.com/prathamjaiswal399-ops/robo_inovators/tree/main",
+        "linkText": "View SERVONIX Repo"
+    },
+    "c": {
+        "name": "C",
+        "type": "Programming Language",
+        "level": "WORKING",
+        "desc": "Core programming fundamentals, pointers, memory concepts, and basic data structures.",
+        "used": ["Coursework", "Logic Building"],
+        "link": "",
+        "linkText": ""
+    },
+    "git": {
+        "name": "Git",
+        "type": "Version Control",
+        "level": "CORE",
+        "desc": "Tracking commits, branches, remotes, and clean project history from the terminal.",
+        "used": ["Portfolio", "All GitHub Repos"],
+        "link": "https://github.com/prathamjaiswal399-ops",
+        "linkText": "Visit GitHub"
+    },
+    "github": {
+        "name": "GitHub",
+        "type": "Developer Platform",
+        "level": "CORE",
+        "desc": "Hosting repositories, collaborating on code, and deploying static sites via Pages.",
+        "used": ["Portfolio", "SERVONIX IoT"],
+        "link": "https://github.com/prathamjaiswal399-ops",
+        "linkText": "Visit GitHub"
+    },
+    "arduino": {
+        "name": "Arduino IDE",
+        "type": "IoT & Embedded",
+        "level": "WORKING",
+        "desc": "Writing sketches, reading sensor data, and controlling multi-sensor hardware setups.",
+        "used": ["SERVONIX IoT", "RoboXTech'26"],
+        "link": "https://github.com/prathamjaiswal399-ops/robo_inovators/tree/main",
+        "linkText": "View SERVONIX Repo"
+    },
+    "msoffice": {
+        "name": "MS Office",
+        "type": "Productivity & Data",
+        "level": "CORE",
+        "desc": "Structured Excel inventory work, clean Word formatting, and presentation decks.",
+        "used": ["Freelance Data Ops", "Docs & Slides"],
+        "link": "experience.html",
+        "linkText": "View Experience"
+    },
+    "canva": {
+        "name": "Canva",
+        "type": "Design Tool",
+        "level": "WORKING",
+        "desc": "Designing event brochures, tri-fold pamphlets, posters, and clean certificates.",
+        "used": ["RoboXTech'26", "Brochures & Posters"],
+        "link": "",
+        "linkText": ""
+    },
+    "vb": {
+        "name": "Visual Basic",
+        "type": "Programming Language",
+        "level": "FAMILIAR",
+        "desc": "Simple form-based desktop applications and event-driven programming basics.",
+        "used": ["Coursework", "Academic Labs"],
+        "link": "",
+        "linkText": ""
+    },
+    "qbasic": {
+        "name": "QBasic",
+        "type": "Programming Language",
+        "level": "FAMILIAR",
+        "desc": "Early coding foundation built around loops, conditions, and basic flow logic.",
+        "used": ["Coding Foundations"],
+        "link": "",
+        "linkText": ""
+    },
+    "flash": {
+        "name": "Adobe Flash CS6",
+        "type": "Animation & Media",
+        "level": "FAMILIAR",
+        "desc": "Timeline-based 2D vector animation and basic interactive media creation.",
+        "used": ["2D Animation", "Creative Practice"],
+        "link": "",
+        "linkText": ""
+    },
+    "audacity": {
+        "name": "Audacity",
+        "type": "Audio Tool",
+        "level": "FAMILIAR",
+        "desc": "Basic audio trimming, noise cleanup, and simple voiceover track editing.",
+        "used": ["Audio Editing", "Side Projects"],
+        "link": "",
+        "linkText": ""
+    }
+}

@@ -204,6 +204,7 @@ body {
     transform: scale(0.92);
 }
 
+/* ================= HOME PAGE ================= */
 #hero_section {
     position: relative;
     width: 100%;
@@ -932,7 +933,6 @@ body {
     align-items: start;
 }
 
-/* Left Sticky Sidebar */
 #about_sidebar {
     position: sticky;
     top: 96px;
@@ -1087,7 +1087,6 @@ body {
     color: #FD853A;
 }
 
-/* Right Scrollable Content */
 #about_content {
     display: flex;
     flex-direction: column;
@@ -1144,7 +1143,6 @@ body {
     margin-bottom: 14px;
 }
 
-/* 01. Story - 2 Highlight Cards (Current Focus + Milestones) */
 .about_highlights {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1214,7 +1212,6 @@ body {
     color: rgba(255, 255, 255, 0.92);
 }
 
-/* 02. Numbered Strips (What I Do) */
 .strips_list {
     display: flex;
     flex-direction: column;
@@ -1275,7 +1272,6 @@ body {
     color: #4A4A4A;
 }
 
-/* 03. Proficiency Progress Bars (Dark Card) */
 .proficiency_card {
     background-color: #171717;
     border-radius: 24px;
@@ -1330,7 +1326,6 @@ body {
     transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 04. Education Cards */
 .edu_grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1350,7 +1345,7 @@ body {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.edu_card:hover { 
+.edu_card:hover {
     transform: translateY(-5px);
     box-shadow: 0 18px 34px rgba(23, 23, 23, 0.12);
 }
@@ -1397,7 +1392,7 @@ body {
     background-color: rgba(253, 133, 58, 0.14);
 }
 
-/* ================= RESPONSIVE MEDIA QUERIES ================= */
+/* ================= RESPONSIVE (GLOBAL + ABOUT) ================= */
 @media (max-width: 1024px) {
     #about_wrapper {
         grid-template-columns: 270px minmax(0, 1fr);
@@ -1501,6 +1496,7 @@ body {
         text-align: center;
     }
 }
+
 /* ================= CONTACT PAGE ================= */
 #contact_wrapper {
     width: 100%;
@@ -1529,7 +1525,6 @@ body {
     align-items: stretch;
 }
 
-/* Left Dark Card */
 .contact_dark_card {
     height: 100%;
     background-color: #171717;
@@ -1651,7 +1646,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* Right Glass Form Card */
 .contact_form_card {
     background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(12px);
@@ -1754,7 +1748,6 @@ body {
     min-height: 20px;
 }
 
-/* Responsive Contact Page */
 @media (max-width: 900px) {
     .contact_grid {
         grid-template-columns: 1fr;
@@ -1771,6 +1764,7 @@ body {
         padding: 26px 20px;
     }
 }
+
 /* ================= PROJECTS PAGE (FULL-CARD CLICKABLE 2x2 GRID) ================= */
 #projects_page_wrapper {
     width: 100%;
@@ -1782,7 +1776,7 @@ body {
 .projects_page_header {
     text-align: center;
     max-width: 680px;
-    margin: 0 auto 48px;
+    margin: 0 auto 40px;
 }
 
 .mini_projects_grid {
@@ -1791,7 +1785,6 @@ body {
     gap: 32px;
 }
 
-/* Full card itself is an <a> button */
 .mini_card {
     background: rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(10px);
@@ -1831,7 +1824,6 @@ body {
     transform: scaleX(1);
 }
 
-/* Thumbnail with Diagonal Light-Sweep & Border Glow (No Zoom) */
 .mini_thumb {
     width: 100%;
     height: 185px;
@@ -1857,7 +1849,6 @@ body {
     transform: scale(1.03);
 }
 
-/* Card Info */
 .mini_info {
     display: flex;
     flex-direction: column;
@@ -1925,7 +1916,6 @@ body {
     transform: translate(4px, -4px);
 }
 
-/* Coming Soon Mini-Card */
 .mini_coming_soon {
     background: rgba(255, 255, 255, 0.42);
     border: 2px dashed rgba(23, 23, 23, 0.22);
@@ -1943,10 +1933,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.soon_thumb::after {
-    display: none;
 }
 
 .soon_box {
@@ -1968,7 +1954,6 @@ body {
     background-color: #FD853A;
 }
 
-/* Responsive Projects Page */
 @media (max-width: 1180px) {
     .mini_card {
         grid-template-columns: 185px minmax(0, 1fr);
@@ -2002,5 +1987,335 @@ body {
 
     .mini_thumb {
         height: 190px;
+    }
+}
+
+/* ================= SKILLS PAGE (5-4-5-4 HONEYCOMB + DETAIL PANEL) ================= */
+#skills_wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 25px auto 84px;
+    padding: 0 3.5vw;
+}
+
+#skills_layout {
+    display: grid;
+    grid-template-columns: auto minmax(320px, 370px);
+    justify-content: center;
+    align-items: center;
+    gap: 54px;
+}
+
+.honeycomb_wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#hex_grid {
+    --s: 102px;
+    --gap: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px;
+    user-select: none;
+}
+
+.hex_row {
+    display: flex;
+    justify-content: center;
+    gap: var(--gap);
+}
+
+.hex_row + .hex_row {
+    margin-top: calc((var(--s) + var(--gap)) * 0.866 - var(--s) * 1.1547);
+}
+
+.hex {
+    position: relative;
+    width: var(--s);
+    height: calc(var(--s) * 1.1547);
+    padding: 12px 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #171717;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.12;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    z-index: 1;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hex img {
+    width: 34px;
+    height: 34px;
+    padding: 2px;
+    border-radius: 8px;
+    object-fit: contain;
+    display: block;
+    filter: grayscale(100%) contrast(1.18);
+    transition: background-color 0.22s ease, padding 0.22s ease;
+}
+
+.hex.near {
+    background: #FFE0CA;
+    transform: scale(1.05);
+    z-index: 5;
+}
+
+.hex.hovered {
+    background: #FD853A;
+    color: #FFFFFF;
+    transform: scale(1.15);
+    z-index: 10;
+}
+
+/* White pill behind active logo so internal white shapes stay crisp */
+.hex.hovered img,
+.hex.selected img {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 4px;
+}
+
+/* When one skill is locked, hovering others gives lighter feedback */
+#hex_grid.has-selected .hex.hovered:not(.selected) {
+    background: #FFB07C;
+    color: #171717;
+    transform: scale(1.07);
+}
+
+#hex_grid.has-selected .hex.hovered:not(.selected) img {
+    background-color: transparent;
+    padding: 2px;
+}
+
+/* Locked / selected hex stays orange and zoomed */
+.hex.selected {
+    background: #FD853A;
+    color: #FFFFFF;
+    transform: scale(1.15);
+    z-index: 12;
+}
+
+.hex:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: -4px;
+}
+
+.hex_hint {
+    margin-top: 18px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #6B6B6B;
+}
+
+/* Right Dark Detail Panel */
+#skill_card {
+    background: #171717;
+    color: #FFFFFF;
+    border-radius: 26px;
+    padding: 32px 28px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 22px 44px rgba(23, 23, 23, 0.22);
+}
+
+.skill_card_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#skill_icon_box {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px;
+    flex-shrink: 0;
+}
+
+#skill_icon_placeholder {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #171717;
+}
+
+#skill_icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(1.18);
+}
+
+#skill_level {
+    padding: 5px 13px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #FFB07C;
+    background: rgba(253, 133, 58, 0.14);
+    border: 1px solid rgba(253, 133, 58, 0.35);
+}
+
+#skill_type {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #FD853A;
+}
+
+#skill_name {
+    margin-top: 4px;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 2rem;
+    line-height: 1.12;
+    color: #FFFFFF;
+}
+
+#skill_desc {
+    font-size: 0.94rem;
+    line-height: 1.58;
+    color: #CCCCCC;
+    min-height: 54px;
+}
+
+.skill_used_block {
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.skill_used_label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #9A9A9A;
+}
+
+#skill_used {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#skill_used span {
+    padding: 6px 13px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #FFB07C;
+    background: rgba(253, 133, 58, 0.16);
+    border: 1px solid rgba(253, 133, 58, 0.42);
+}
+
+.detail_btn {
+    margin-top: auto;
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 22px;
+    border-radius: 50px;
+    background: #FD853A;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.detail_btn:hover {
+    background: #E87025;
+    transform: translateY(-2px);
+}
+
+.detail_btn[hidden] {
+    display: none;
+}
+
+/* Responsive Skills Page */
+@media (max-width: 1020px) {
+    #skills_layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    #skill_card {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        min-height: auto;
+    }
+}
+
+@media (max-width: 580px) {
+    #hex_grid {
+        --s: 62px;
+        --gap: 5px;
+        padding: 10px 4px;
+    }
+
+    .hex {
+        padding: 8px 3px;
+        gap: 4px;
+        font-size: 0.54rem;
+    }
+
+    .hex img {
+        width: 22px;
+        height: 22px;
+        padding: 1px;
+        border-radius: 5px;
+    }
+
+    .hex.hovered img,
+    .hex.selected img {
+        padding: 2px;
+    }
+
+    #skill_card {
+        padding: 26px 22px;
+    }
+}
+
+@media (max-width: 390px) {
+    #hex_grid {
+        --s: 56px;
+        --gap: 4px;
+    }
+
+    .hex {
+        font-size: 0.5rem;
+    }
+
+    .hex img {
+        width: 20px;
+        height: 20px;
     }
 }

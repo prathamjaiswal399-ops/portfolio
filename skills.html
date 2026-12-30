@@ -49,16 +49,141 @@
         </a>
     </div>
 
-    <main id="projects_page_wrapper">
+    <main id="skills_wrapper">
         <header class="projects_page_header reveal">
-            <p class="block_kicker">TECH STACKS &amp; TOOLS</p>
+            <p class="block_kicker">TECH STACK &amp; TOOLS</p>
             <h1 class="about_main_title">MY SKILLS</h1>
             <p class="contact_sub">
-                An interconnected architecture of programming languages, web technologies, database and everyday tools.
+                Programming languages, web tech, database basics, and everyday tools I work with.
             </p>
         </header>
-        <section>
-            
+
+        <section id="skills_layout">
+            <!-- LEFT: 18 SKILLS HONEYCOMB (5-4-5-4) -->
+            <div class="honeycomb_wrap reveal">
+                <div id="hex_grid">
+                    <!-- Row 1 (5): Web & DB -->
+                    <div class="hex_row">
+                        <button type="button" class="hex" data-skill="html">
+                            <img src="media/skills/html.png" alt="HTML">
+                            <span>HTML</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="css">
+                            <img src="media/skills/css.png" alt="CSS">
+                            <span>CSS</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="javascript">
+                            <img src="media/skills/javascript.png" alt="JavaScript">
+                            <span>JavaScript</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="json">
+                            <img src="media/skills/json.png" alt="JSON">
+                            <span>JSON</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="mysql">
+                            <img src="media/skills/mysql.png" alt="MySQL">
+                            <span>MySQL</span>
+                        </button>
+                    </div>
+
+                    <!-- Row 2 (4): Core Languages -->
+                    <div class="hex_row">
+                        <button type="button" class="hex" data-skill="python">
+                            <img src="media/skills/python.png" alt="Python">
+                            <span>Python</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="java">
+                            <img src="media/skills/java.png" alt="Java">
+                            <span>Java</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="cpp">
+                            <img src="media/skills/cpp.png" alt="C++">
+                            <span>C++</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="c">
+                            <img src="media/skills/c.png" alt="C">
+                            <span>C</span>
+                        </button>
+                    </div>
+
+                    <!-- Row 3 (5): Tools & Hardware -->
+                    <div class="hex_row">
+                        <button type="button" class="hex" data-skill="git">
+                            <img src="media/skills/git.png" alt="Git">
+                            <span>Git</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="github">
+                            <img src="media/github_logo.png" alt="GitHub">
+                            <span>GitHub</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="arduino">
+                            <img src="media/skills/arduino.png" alt="Arduino IDE">
+                            <span>Arduino IDE</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="msoffice">
+                            <img src="media/skills/msoffice.png" alt="MS Office">
+                            <span>MS Office</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="canva">
+                            <img src="media/skills/canva.png" alt="Canva">
+                            <span>Canva</span>
+                        </button>
+                    </div>
+
+                    <!-- Row 4 (4): Legacy & Creative -->
+                    <div class="hex_row">
+                        <button type="button" class="hex" data-skill="vb">
+                            <img src="media/skills/vb.png" alt="Visual Basic">
+                            <span>Visual Basic</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="qbasic">
+                            <img src="media/skills/qbasic.png" alt="QBasic">
+                            <span>QBasic</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="flash">
+                            <img src="media/skills/flash.png" alt="Flash CS6">
+                            <span>Flash CS6</span>
+                        </button>
+                        <button type="button" class="hex" data-skill="audacity">
+                            <img src="media/skills/audacity.png" alt="Audacity">
+                            <span>Audacity</span>
+                        </button>
+                    </div>
+                </div>
+                <p class="hex_hint">Hover to preview &bull; Click to lock</p>
+            </div>
+
+            <!-- RIGHT: DETAIL PANEL -->
+            <aside id="skill_card" class="reveal" aria-live="polite">
+                <div class="skill_card_top">
+                    <div id="skill_icon_box">
+                        <span id="skill_icon_placeholder">&lt;/&gt;</span>
+                        <img id="skill_icon" src="" alt="" hidden>
+                    </div>
+                    <span id="skill_level">18 SKILLS</span>
+                </div>
+
+                <div>
+                    <p id="skill_type">SKILL OVERVIEW</p>
+                    <h2 id="skill_name">Select a Skill</h2>
+                </div>
+
+                <p id="skill_desc">
+                    Hover over or click any hexagon to see a quick overview and where I have used it.
+                </p>
+
+                <div class="skill_used_block">
+                    <span class="skill_used_label">USED IN</span>
+                    <div id="skill_used">
+                        <span>Web Dev</span>
+                        <span>Coding</span>
+                        <span>IoT</span>
+                        <span>Tools</span>
+                    </div>
+                </div>
+
+                <a href="projects.html" id="detail_btn" class="detail_btn">View Projects ↗</a>
+            </aside>
         </section>
     </main>
 
