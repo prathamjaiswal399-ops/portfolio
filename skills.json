@@ -21,7 +21,7 @@
         "name": "JavaScript",
         "type": "Web Technology",
         "level": "CORE",
-        "desc": "DOM handling, fetch API, scroll observers, and interactive UI logic in vanilla JS.",
+        "desc": "DOM handling, scroll observers, and interactive UI logic in vanilla JS.",
         "used": ["Portfolio", "WanderEase Tourism"],
         "link": "projects.html",
         "linkText": "View Projects"
@@ -41,8 +41,8 @@
         "level": "WORKING",
         "desc": "Relational tables, CRUD queries, filtering, and basic join concepts.",
         "used": ["Coursework", "Database Labs"],
-        "link": "",
-        "linkText": ""
+        "link": "projects.html",
+        "linkText": "View Projects"
     },
     "python": {
         "name": "Python",

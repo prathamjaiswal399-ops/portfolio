@@ -111,21 +111,50 @@ if (copyEmailBtn && myEmail) {
     });
 }
 
-// Contact page: form submit message
+// Contact page: real email submit via Web3Forms
 const contactForm = document.getElementById('contact_form');
 const formStatus = document.getElementById('form_status');
 
 if (contactForm && formStatus) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        formStatus.textContent = 'Thanks for reaching out! Your message has been sent.';
-        contactForm.reset();
-        setTimeout(() => {
-            formStatus.textContent = '';
-        }, 4000);
+        const submitBtn = contactForm.querySelector('.submit_btn');
+        const originalText = submitBtn.textContent;
+
+        submitBtn.textContent = 'Sending...';
+        submitBtn.disabled = true;
+        formStatus.style.color = '#4A4A4A';
+        formStatus.textContent = 'Sending your message...';
+
+        try {
+            const formData = new FormData(contactForm);
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                formStatus.style.color = '#15803D';
+                formStatus.textContent = 'Thanks! Your message has been sent to my inbox.';
+                contactForm.reset();
+            } else {
+                formStatus.style.color = '#DC2626';
+                formStatus.textContent = 'Something went wrong. Please email me directly.';
+            }
+        } catch (error) {
+            formStatus.style.color = '#DC2626';
+            formStatus.textContent = 'Network error. Please try again later.';
+        } finally {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+            setTimeout(() => {
+                formStatus.textContent = '';
+            }, 5000);
+        }
     });
 }
-// Skills page: direct data (no skills.json needed) + hover preview + click lock
+// Skills page: direct data + fixed card + active/inactive buttons
 const hexGrid = document.getElementById('hex_grid');
 
 if (hexGrid) {
@@ -139,170 +168,22 @@ if (hexGrid) {
     const sPlaceholder = document.getElementById('skill_icon_placeholder');
     const sBtn = document.getElementById('detail_btn');
 
-    const skills = {
-        html: {
-            name: 'HTML',
-            type: 'Web Technology',
-            level: 'CORE',
-            desc: 'Semantic page structure, forms, and accessible markup for responsive multi-page websites.',
-            used: ['Portfolio', 'WanderEase Tourism'],
-            link: 'projects.html',
-            linkText: 'View Projects'
-        },
-        css: {
-            name: 'CSS',
-            type: 'Web Technology',
-            level: 'CORE',
-            desc: 'Flexbox, Grid, custom themes, glassmorphism, and smooth hover or scroll transitions.',
-            used: ['Portfolio', 'WanderEase Tourism'],
-            link: 'projects.html',
-            linkText: 'View Projects'
-        },
-        javascript: {
-            name: 'JavaScript',
-            type: 'Web Technology',
-            level: 'CORE',
-            desc: 'DOM handling, scroll observers, and interactive UI logic in vanilla JS.',
-            used: ['Portfolio', 'WanderEase Tourism'],
-            link: 'projects.html',
-            linkText: 'View Projects'
-        },
-        json: {
-            name: 'JSON',
-            type: 'Data Format',
-            level: 'CORE',
-            desc: 'Organizing structured datasets cleanly so frontend pages can render data dynamically.',
-            used: ['WanderEase Tourism', 'Portfolio'],
-            link: 'projects.html',
-            linkText: 'View Projects'
-        },
-        mysql: {
-            name: 'MySQL',
-            type: 'Database',
-            level: 'WORKING',
-            desc: 'Relational tables, CRUD queries, filtering, and basic join concepts.',
-            used: ['Coursework', 'Database Labs'],
-            link: '',
-            linkText: ''
-        },
-        python: {
-            name: 'Python',
-            type: 'Programming Language',
-            level: 'CORE',
-            desc: 'Clean scripting, logic building, and MicroPython basics for IoT setups.',
-            used: ['SERVONIX IoT', 'Scripting Practice'],
-            link: 'https://github.com/prathamjaiswal399-ops/robo_inovators/tree/main',
-            linkText: 'View SERVONIX Repo'
-        },
-        java: {
-            name: 'Java',
-            type: 'Programming Language',
-            level: 'CORE',
-            desc: 'Object-oriented programming, core logic building, and Data Structures & Algorithms.',
-            used: ['DSA Practice', 'Coursework'],
-            link: '',
-            linkText: ''
-        },
-        cpp: {
-            name: 'C++',
-            type: 'Programming Language',
-            level: 'CORE',
-            desc: 'OOP fundamentals, problem solving, and microcontroller sketches for hardware builds.',
-            used: ['SERVONIX IoT', 'Coursework'],
-            link: 'https://github.com/prathamjaiswal399-ops/robo_inovators/tree/main',
-            linkText: 'View SERVONIX Repo'
-        },
-        c: {
-            name: 'C',
-            type: 'Programming Language',
-            level: 'WORKING',
-            desc: 'Core programming fundamentals, pointers, memory concepts, and basic data structures.',
-            used: ['Coursework', 'Logic Building'],
-            link: '',
-            linkText: ''
-        },
-        git: {
-            name: 'Git',
-            type: 'Version Control',
-            level: 'CORE',
-            desc: 'Tracking commits, branches, remotes, and clean project history from the terminal.',
-            used: ['Portfolio', 'All GitHub Repos'],
-            link: 'https://github.com/prathamjaiswal399-ops',
-            linkText: 'Visit GitHub'
-        },
-        github: {
-            name: 'GitHub',
-            type: 'Developer Platform',
-            level: 'CORE',
-            desc: 'Hosting repositories, collaborating on code, and deploying static sites via Pages.',
-            used: ['Portfolio', 'SERVONIX IoT'],
-            link: 'https://github.com/prathamjaiswal399-ops',
-            linkText: 'Visit GitHub'
-        },
-        arduino: {
-            name: 'Arduino IDE',
-            type: 'IoT & Embedded',
-            level: 'WORKING',
-            desc: 'Writing sketches, reading sensor data, and controlling multi-sensor hardware setups.',
-            used: ['SERVONIX IoT', 'RoboXTech\'26'],
-            link: 'https://github.com/prathamjaiswal399-ops/robo_inovators/tree/main',
-            linkText: 'View SERVONIX Repo'
-        },
-        msoffice: {
-            name: 'MS Office',
-            type: 'Productivity & Data',
-            level: 'CORE',
-            desc: 'Structured Excel inventory work, clean Word formatting, and presentation decks.',
-            used: ['Freelance Data Ops', 'Docs & Slides'],
-            link: 'experience.html',
-            linkText: 'View Experience'
-        },
-        canva: {
-            name: 'Canva',
-            type: 'Design Tool',
-            level: 'WORKING',
-            desc: 'Designing event brochures, tri-fold pamphlets, posters, and clean certificates.',
-            used: ['RoboXTech\'26', 'Brochures & Posters'],
-            link: '',
-            linkText: ''
-        },
-        vb: {
-            name: 'Visual Basic',
-            type: 'Programming Language',
-            level: 'FAMILIAR',
-            desc: 'Simple form-based desktop applications and event-driven programming basics.',
-            used: ['Coursework', 'Academic Labs'],
-            link: '',
-            linkText: ''
-        },
-        qbasic: {
-            name: 'QBasic',
-            type: 'Programming Language',
-            level: 'FAMILIAR',
-            desc: 'Early coding foundation built around loops, conditions, and basic flow logic.',
-            used: ['Coding Foundations'],
-            link: '',
-            linkText: ''
-        },
-        flash: {
-            name: 'Adobe Flash CS6',
-            type: 'Animation & Media',
-            level: 'FAMILIAR',
-            desc: 'Timeline-based 2D vector animation and basic interactive media creation.',
-            used: ['2D Animation', 'Creative Practice'],
-            link: '',
-            linkText: ''
-        },
-        audacity: {
-            name: 'Audacity',
-            type: 'Audio Tool',
-            level: 'FAMILIAR',
-            desc: 'Basic audio trimming, noise cleanup, and simple voiceover track editing.',
-            used: ['Audio Editing', 'Side Projects'],
-            link: '',
-            linkText: ''
-        }
-    };
+    let skills = {};
+
+    fetch('./skills.json')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP Error: ${response.status} (skills.json nahi mili)`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            skills = data;
+        })
+        .catch(err => {
+            console.error('JSON Load Error:', err);
+            sDesc.textContent = 'Live Server se open karo taaki skills.json load ho sake.';
+        });
 
     const defaultState = {
         type: sType.textContent,
@@ -315,6 +196,14 @@ if (hexGrid) {
     };
 
     let selectedHex = null;
+
+    if (sBtn) {
+        sBtn.addEventListener('click', (e) => {
+            if (sBtn.classList.contains('inactive')) {
+                e.preventDefault();
+            }
+        });
+    }
 
     function renderUsedPills(items) {
         sUsed.innerHTML = '';
@@ -344,19 +233,30 @@ if (hexGrid) {
             sPlaceholder.hidden = false;
         }
 
-        if (data.link) {
-            sBtn.href = data.link;
-            sBtn.textContent = `${data.linkText || 'View Projects'} ↗`;
-            if (data.link.startsWith('http')) {
-                sBtn.target = '_blank';
-                sBtn.rel = 'noopener noreferrer';
+        if (sBtn) {
+            if (data.link) {
+                sBtn.classList.remove('inactive');
+                sBtn.setAttribute('href', data.link);
+                sBtn.removeAttribute('aria-disabled');
+                sBtn.removeAttribute('tabindex');
+                sBtn.textContent = `${data.linkText || 'View Projects'} ↗`;
+
+                if (data.link.startsWith('http')) {
+                    sBtn.target = '_blank';
+                    sBtn.rel = 'noopener noreferrer';
+                } else {
+                    sBtn.removeAttribute('target');
+                    sBtn.removeAttribute('rel');
+                }
             } else {
+                sBtn.classList.add('inactive');
+                sBtn.removeAttribute('href');
                 sBtn.removeAttribute('target');
                 sBtn.removeAttribute('rel');
+                sBtn.setAttribute('aria-disabled', 'true');
+                sBtn.setAttribute('tabindex', '-1');
+                sBtn.textContent = 'View Projects';
             }
-            sBtn.hidden = false;
-        } else {
-            sBtn.hidden = true;
         }
     }
 
@@ -422,4 +322,119 @@ if (hexGrid) {
             showSkill(defaultState, null);
         }
     });
+}
+
+// Work Experience page: dynamic zig-zag track + scroll draw + card slide-in
+const expTimeline = document.getElementById('exp_timeline');
+
+if (expTimeline) {
+    const svg = document.getElementById('exp_line_svg');
+    const grad = document.getElementById('exp_track_grad');
+    const lineBase = document.getElementById('exp_line_base');
+    const lineDraw = document.getElementById('exp_line_draw');
+    const rows = expTimeline.querySelectorAll('.exp_row');
+    const nodes = expTimeline.querySelectorAll('.exp_node');
+    const cards = expTimeline.querySelectorAll('.exp_card');
+
+    let totalLen = 0;
+    let firstDraw = true;
+
+    function getCenterInTimeline(el) {
+        let x = el.offsetWidth / 2;
+        let y = el.offsetHeight / 2;
+        let cur = el;
+        while (cur && cur !== expTimeline) {
+            x += cur.offsetLeft;
+            y += cur.offsetTop;
+            cur = cur.offsetParent;
+        }
+        return { x, y };
+    }
+
+    function updateLineProgress() {
+        if (!totalLen) return;
+        const rect = expTimeline.getBoundingClientRect();
+        const triggerY = window.innerHeight * 0.88;
+        const raw = (triggerY - rect.top) / (rect.height || 1);
+        const progress = Math.max(0.1, Math.min(1, raw));
+        lineDraw.style.strokeDashoffset = totalLen * (1 - progress);
+    }
+
+    function drawTrack() {
+        if (nodes.length < 2 || rows.length < 2) return;
+
+        const w = expTimeline.offsetWidth;
+        const h = expTimeline.offsetHeight;
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+        const isMobile = window.innerWidth <= 860;
+        const pts = Array.from(nodes).map(getCenterInTimeline);
+
+        grad.setAttribute('x1', '0');
+        grad.setAttribute('y1', pts[0].y);
+        grad.setAttribute('x2', '0');
+        grad.setAttribute('y2', pts[pts.length - 1].y);
+
+        let d = `M ${pts[0].x} ${pts[0].y}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+            const a = pts[i];
+            const b = pts[i + 1];
+
+            if (isMobile) {
+                d += ` L ${b.x} ${b.y}`;
+            } else {
+                const rowABottom = rows[i].offsetTop + rows[i].offsetHeight;
+                const rowBTop = rows[i + 1].offsetTop;
+                const midY = (rowABottom + rowBTop) / 2;
+                const r = Math.min(22, Math.abs(b.x - a.x) / 2, Math.abs(midY - a.y), Math.abs(b.y - midY));
+                const dir = b.x > a.x ? 1 : -1;
+
+                d += ` L ${a.x} ${midY - r}`
+                   + ` Q ${a.x} ${midY} ${a.x + dir * r} ${midY}`
+                   + ` L ${b.x - dir * r} ${midY}`
+                   + ` Q ${b.x} ${midY} ${b.x} ${midY + r}`
+                   + ` L ${b.x} ${b.y}`;
+            }
+        }
+
+        lineBase.setAttribute('d', d);
+        lineDraw.setAttribute('d', d);
+
+        totalLen = lineDraw.getTotalLength();
+        lineDraw.style.strokeDasharray = totalLen;
+
+        if (firstDraw) {
+            lineDraw.style.transition = 'none';
+            lineDraw.style.strokeDashoffset = totalLen;
+            lineDraw.getBoundingClientRect();
+            lineDraw.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1)';
+            firstDraw = false;
+        } else {
+            lineDraw.style.transition = 'stroke-dashoffset 0.25s ease-out';
+        }
+
+        updateLineProgress();
+    }
+
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+            } else if (entry.boundingClientRect.top > 0) {
+                entry.target.classList.remove('show');
+            }
+        });
+    }, {
+        threshold: 0.14
+    });
+
+    cards.forEach(card => cardObserver.observe(card));
+
+    drawTrack();
+    window.addEventListener('load', drawTrack);
+    window.addEventListener('resize', drawTrack);
+    window.addEventListener('scroll', updateLineProgress, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(drawTrack);
+    }
 }

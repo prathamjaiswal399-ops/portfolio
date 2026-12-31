@@ -19,25 +19,27 @@
                 <li><a href="contact.html"><span>Contact</span></a></li>
             </ul>
         </nav>
-        <div class="link_logo">
-            <a href="https://www.linkedin.com/in/pratham-jaiswal-3905b136a/" target="_blank" rel="noopener noreferrer">
-                <img src="media/linkedin_logo.png" alt="LinkedIn Logo">
-            </a>
-        </div>
-        <div class="link_logo">
-            <a href="https://github.com/prathamjaiswal399-ops" target="_blank" rel="noopener noreferrer">
-                <img src="media/github_logo.png" alt="GitHub Logo">
-            </a>
-        </div>
-        <div class="link_logo">
-            <a href="https://t.me/prathamjaiswal399" target="_blank" rel="noopener noreferrer">
-                <img src="media/tg_logo.png" alt="Telegram Logo">
-            </a>
-        </div>
-        <div class="link_logo">
-            <a href="mailto:prathamjaiswal399@gmail.com" target="_blank" rel="noopener noreferrer">
-                <img src="media/gmail_logo.png" alt="Gmail Logo">
-            </a>
+        <div class="nav_socials">
+            <div class="link_logo">
+                <a href="https://www.linkedin.com/in/pratham-jaiswal-3905b136a/" target="_blank" rel="noopener noreferrer">
+                    <img src="media/linkedin_logo.png" alt="LinkedIn Logo">
+                </a>
+            </div>
+            <div class="link_logo">
+                <a href="https://github.com/prathamjaiswal399-ops" target="_blank" rel="noopener noreferrer">
+                    <img src="media/github_logo.png" alt="GitHub Logo">
+                </a>
+            </div>
+            <div class="link_logo">
+                <a href="https://t.me/prathamjaiswal399" target="_blank" rel="noopener noreferrer">
+                    <img src="media/tg_logo.png" alt="Telegram Logo">
+                </a>
+            </div>
+            <div class="link_logo">
+                <a href="mailto:prathamjaiswal399@gmail.com" target="_blank" rel="noopener noreferrer">
+                    <img src="media/gmail_logo.png" alt="Gmail Logo">
+                </a>
+            </div>
         </div>
     </div>
 
@@ -47,19 +49,178 @@
         </a>
     </div>
 
-    <section id="hero_section">
-        
-    </section>
+    <main id="exp_wrapper">
+        <header class="projects_page_header reveal">
+            <p class="block_kicker">CAREER TRACK</p>
+            <h1 class="about_main_title">WORK EXPERIENCE</h1>
+            <p class="contact_sub">
+                Remote operations, database management, and independent freelance work.
+            </p>
+        </header>
 
-    
+        <!-- STAGGERED 3/4 ZIG-ZAG TIMELINE -->
+        <section id="exp_timeline" aria-label="Work experience timeline">
+            <!-- Continuous zig-zag line (drawn smoothly via JS) -->
+            <svg id="exp_line_svg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="exp_track_grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+                        <stop offset="0%" stop-color="#FD853A" />
+                        <stop offset="52%" stop-color="#D96B27" />
+                        <stop offset="100%" stop-color="#171717" />
+                    </linearGradient>
+                </defs>
+                <path id="exp_line_base" fill="none" />
+                <path id="exp_line_draw" fill="none" stroke="url(#exp_track_grad)" />
+            </svg>
+
+            <!-- 01: JAG Motors (Latest, Right-shifted) -->
+            <div class="exp_row exp_right">
+                <div class="exp_node_wrap">
+                    <span class="exp_node_tag">CURRENT</span>
+                    <div class="exp_node exp_node_active">01</div>
+                </div>
+                <div class="exp_stem exp_stem_orange" aria-hidden="true"></div>
+
+                <article class="exp_card exp_card_dark exp_slide_right">
+                    <div class="exp_card_main">
+                        <span class="exp_pill exp_pill_dark">CURRENT &bull; 10 MONTHS &bull; REMOTE</span>
+                        <h2 class="exp_role_title">Data Operations Assistant &middot; JAG Motors</h2>
+                        <ul class="exp_bullets">
+                            <li>Manage high-accuracy data entry across international automotive platforms (CARCONNEX.be &amp; WESTON.be).</li>
+                            <li>Edit extensive Excel price sheets, converting formatted numbers to text for cross-platform compatibility.</li>
+                        </ul>
+                    </div>
+                    <div class="exp_card_side">
+                        <p class="exp_location">Netherlands</p>
+                        <p class="exp_highlight">100% Accuracy</p>
+                        <div class="exp_tags">
+                            <span>MS Excel</span>
+                            <span>CARCONNEX.be</span>
+                            <span>WESTON.be</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 02: Work Loyal Education + Data Scraping (Left-shifted) -->
+            <div class="exp_row exp_left">
+                <div class="exp_node_wrap">
+                    <span class="exp_node_tag">REMOTE</span>
+                    <div class="exp_node">02</div>
+                </div>
+                <div class="exp_stem exp_stem_orange" aria-hidden="true"></div>
+
+                <article class="exp_card exp_card_light exp_slide_left">
+                    <div class="exp_card_main">
+                        <span class="exp_pill">5 MONTHS &bull; REMOTE</span>
+                        <h2 class="exp_role_title">Content Manager &amp; DB Admin &middot; Work Loyal Education</h2>
+                        <ul class="exp_bullets">
+                            <li>Administered the institute web server database and managed end-to-end digital content uploads.</li>
+                            <li>Converted handwritten study notes and DPPs into clean MS Word &amp; PowerPoint formats for student access.</li>
+                            <li>Executed remote web scraping &amp; data extraction, organizing findings into MS Excel sheets (2 mos).</li>
+                        </ul>
+                    </div>
+                    <div class="exp_card_side">
+                        <p class="exp_location">Delhi, India</p>
+                        <p class="exp_highlight">DB + Scraping</p>
+                        <div class="exp_tags">
+                            <span>Database Admin</span>
+                            <span>Web Scraping</span>
+                            <span>MS Excel</span>
+                            <span>Word &amp; PPT</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 03: Independent Freelancer (Combined, Right-shifted) -->
+            <div class="exp_row exp_right">
+                <div class="exp_node_wrap">
+                    <span class="exp_node_tag">FREELANCE</span>
+                    <div class="exp_node">03</div>
+                </div>
+                <div class="exp_stem exp_stem_dark" aria-hidden="true"></div>
+
+                <article class="exp_card exp_card_light exp_slide_right">
+                    <div class="exp_card_main">
+                        <span class="exp_pill">FREELANCE &bull; REMOTE</span>
+                        <h2 class="exp_role_title">Independent Freelancer &middot; Client Work</h2>
+                        <ul class="exp_bullets">
+                            <li><strong>Formatting Specialist &mdash; Selexn (3 mos):</strong> Digitized handwritten NEET question papers into MS Word with equation formatting for complex scientific &amp; math notations.</li>
+                            <li><strong>Presentation Designer &mdash; Inverted Classes, YouTube (3 mos):</strong> Designed structured PowerPoint decks from raw notes for live digital-board classes &amp; recorded lectures.</li>
+                        </ul>
+                    </div>
+                    <div class="exp_card_side">
+                        <p class="exp_location">Client Projects</p>
+                        <p class="exp_highlight">60+ WPM</p>
+                        <div class="exp_tags">
+                            <span>Word Equations</span>
+                            <span>Presentation Design</span>
+                            <span>MS Office</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 04: Sristi Medicose (On-site, Marg ERP, Left-shifted) -->
+            <div class="exp_row exp_left">
+                <div class="exp_node_wrap">
+                    <span class="exp_node_tag">ON-SITE</span>
+                    <div class="exp_node">04</div>
+                </div>
+                <div class="exp_stem exp_stem_dark" aria-hidden="true"></div>
+
+                <article class="exp_card exp_card_light exp_slide_left">
+                    <div class="exp_card_main">
+                        <span class="exp_pill">4 MONTHS &bull; ON-SITE</span>
+                        <h2 class="exp_role_title">On-Site Data Entry Assistant &middot; Sristi Medicose</h2>
+                        <ul class="exp_bullets">
+                            <li>Managed daily pharmaceutical inventory, billing, and sales records using <strong>Marg ERP</strong> database software.</li>
+                            <li>Handled fast-paced on-site data entry and customer support while maintaining accurate daily logs.</li>
+                        </ul>
+                    </div>
+                    <div class="exp_card_side">
+                        <p class="exp_location">On-Site</p>
+                        <p class="exp_highlight">Marg ERP</p>
+                        <div class="exp_tags">
+                            <span>Marg ERP</span>
+                            <span>Inventory Logs</span>
+                            <span>Database Mgmt</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </section>
+
+        <!-- CORE STRENGTHS STATS BAR -->
+        <section class="exp_stats_bar reveal" aria-label="Core strengths">
+            <div class="exp_stat_item">
+                <p class="exp_stat_value">100% Accuracy</p>
+                <p class="exp_stat_label">Data Entry</p>
+            </div>
+            <div class="exp_stat_item">
+                <p class="exp_stat_value">60+ WPM</p>
+                <p class="exp_stat_label">English Typing</p>
+            </div>
+            <div class="exp_stat_item">
+                <p class="exp_stat_value">35+ WPM</p>
+                <p class="exp_stat_label">Hindi Typing</p>
+            </div>
+            <div class="exp_stat_item">
+                <p class="exp_stat_value">MS Office Suite</p>
+                <p class="exp_stat_label">Excel, Word &amp; PPT</p>
+            </div>
+        </section>
+    </main>
 
     <footer id="footer">
         <div class="footer_container">
-            <p class="footer_copy">&copy; Made by &#10084 Pratham &bull; All Rights Reserved</p>
+            <p class="footer_copy">&copy; Made with &#10084; by Pratham &bull; All Rights Reserved</p>
             <ul class="footer_links">
-                <li><a href="#">Home</a></li>
+                <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="#projects">Projects</a></li>
+                <li><a href="projects.html">Projects</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
             <div class="footer_socials">

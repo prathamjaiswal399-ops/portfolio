@@ -100,33 +100,33 @@
             <!-- RIGHT: CONTACT FORM -->
             <div class="contact_form_card reveal">
                 <h3>Send a Message</h3>
-                <form id="contact_form">
+                <form id="contact_form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="5d4857c6-9ad8-47b0-8223-ab992e9823db">
+                    <input type="hidden" name="from_name" value="Portfolio Contact Form">
+
                     <div class="form_row">
                         <div class="form_group">
-                            <label for="user_name">Your Name</label>
-                            <input type="text" id="user_name" name="name" placeholder="e.g. Rahul Sharma" required>
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
                         </div>
                         <div class="form_group">
-                            <label for="user_email">Your Email</label>
-                            <input type="email" id="user_email" name="email" placeholder="rahul@example.com" required>
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
                         </div>
                     </div>
 
                     <div class="form_group">
-                        <label for="user_subject">Subject</label>
-                        <input type="text" id="user_subject" name="subject" placeholder="Project Inquiry / Job Opportunity" required>
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
                     </div>
 
                     <div class="form_group">
-                        <label for="user_message">Message</label>
-                        <textarea id="user_message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
                     </div>
 
-                    <button type="submit" class="submit_btn">
-                        Send Message <span class="arrow">↗</span>
-                    </button>
-
-                    <p id="form_status" class="form_status" aria-live="polite"></p>
+                    <button type="submit" class="submit_btn">Send Message ↗</button>
+                    <p id="form_status" class="form_status"></p>
                 </form>
             </div>
         </div>
