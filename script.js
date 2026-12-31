@@ -154,7 +154,7 @@ if (contactForm && formStatus) {
         }
     });
 }
-// Skills page: direct data + fixed card + active/inactive buttons
+// Skills page: json fecth karke + fixed card + active/inactive buttons
 const hexGrid = document.getElementById('hex_grid');
 
 if (hexGrid) {
